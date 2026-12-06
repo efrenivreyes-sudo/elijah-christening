@@ -134,7 +134,8 @@ form.addEventListener("submit", function(event) {
     return;
   }
 
-  guestGreeting.textContent = "Dear " + registeredName;
+  const title = guestRole === "ninang" ? "Ninang" : "Ninong";
+guestGreeting.textContent = "Dear " + title + " " + registeredName;
   inviteImage.src = invitations[guestRole];
   loginPanel.classList.add("hidden");
   invitePanel.classList.remove("hidden");
