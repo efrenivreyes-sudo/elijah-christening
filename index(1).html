@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#168de0">
+<title>Baby Elijah | Digital Invitation</title>
+<style>
+  :root { --blue:#087bd2; --deep:#0752a5; --pale:#eaf8ff; --white:#fff; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; font-family: Georgia, "Times New Roman", serif;
+    color:var(--deep); display:grid; place-items:center; padding:24px 14px;
+    background:
+      radial-gradient(ellipse at 12% 18%, rgba(255,255,255,.95) 0 7%, transparent 22%),
+      radial-gradient(ellipse at 88% 75%, rgba(255,255,255,.9) 0 8%, transparent 23%),
+      linear-gradient(145deg,#b8eaff,#f5fcff 48%,#a9ddff);
+    overflow-x:hidden;
+  }
+  body:before, body:after {
+    content:""; position:fixed; width:220px; height:95px; border-radius:100px;
+    background:rgba(255,255,255,.42); filter:blur(18px); pointer-events:none;
+  }
+  body:before { top:8%; left:-65px; }
+  body:after { right:-70px; bottom:8%; }
+  .shell { width:min(100%,570px); position:relative; z-index:1; }
+  .panel {
+    background:rgba(255,255,255,.84); border:2px solid rgba(255,255,255,.95);
+    border-radius:30px; padding:clamp(24px,6vw,42px);
+    box-shadow:0 18px 55px rgba(21,112,180,.2); text-align:center;
+    backdrop-filter:blur(8px);
+  }
+  .ornament { font-size:32px; letter-spacing:8px; margin-bottom:8px; }
+  .eyebrow { text-transform:uppercase; letter-spacing:3px; font:700 11px Arial,sans-serif; color:#4b9dd5; }
+  h1 { font-size:clamp(38px,9vw,58px); line-height:1; margin:10px 0 8px; color:var(--blue); text-shadow:2px 3px 0 #d4efff; }
+  .subtitle { font-size:clamp(17px,4vw,21px); margin:0 auto 20px; line-height:1.4; }
+  .divider { width:130px; height:3px; border-radius:5px; margin:18px auto; background:linear-gradient(90deg,transparent,#5db8f1,transparent); }
+  label { display:block; text-align:left; font:700 13px Arial,sans-serif; margin:20px 0 8px; color:#1766a8; }
+  input {
+    width:100%; padding:16px 17px; border:2px solid #a8dfff; border-radius:15px;
+    background:#fff; font-size:17px; color:#164f89; outline:none; text-align:center;
+    transition:.2s;
+  }
+  input:focus { border-color:#168de0; box-shadow:0 0 0 4px rgba(22,141,224,.12); }
+  button {
+    width:100%; margin-top:14px; padding:16px; border:0; border-radius:16px;
+    background:linear-gradient(135deg,#159ce9,#075bb9); color:white;
+    font-size:16px; font-weight:700; letter-spacing:.5px; cursor:pointer;
+    box-shadow:0 7px 0 #064b91; transition:transform .15s, box-shadow .15s;
+  }
+  button:active { transform:translateY(4px); box-shadow:0 3px 0 #064b91; }
+  .hint { font:12px Arial,sans-serif; color:#6394b8; margin:16px 0 0; }
+  .message { min-height:22px; margin:13px 0 0; font:700 13px Arial,sans-serif; color:#c03955; }
+  .hidden { display:none !important; }
+  .invitation { padding:12px; }
+  .invitation h2 { margin:4px 0 12px; color:var(--blue); font-size:clamp(25px,6vw,34px); }
+  .invitation p { font:14px Arial,sans-serif; color:#477da5; margin:0 0 15px; }
+  .invite-image {
+    display:block; width:100%; height:auto; border-radius:15px;
+    box-shadow:0 10px 28px rgba(16,99,163,.18); border:1px solid #d7efff;
+  }
+  .back { background:linear-gradient(135deg,#7bc9f5,#2586cf); box-shadow:0 6px 0 #1767a6; max-width:260px; }
+  .footer { text-align:center; color:#4f91bd; font:11px Arial,sans-serif; margin-top:17px; }
+  @media(max-width:420px) { .panel{border-radius:23px;padding:24px 18px;} }
+</style>
+</head>
+<body>
+<main class="shell">
+  <section class="panel" id="loginPanel">
+    <div class="ornament" aria-hidden="true">☁️ 🎀 🕊️</div>
+    <div class="eyebrow">A special celebration awaits</div>
+    <h1>Welcome!</h1>
+    <p class="subtitle">To the Christian World of<br><strong>Baby Elijah</strong></p>
+    <div class="divider"></div>
+    <p class="subtitle">A little surprise awaits our dear Ninongs and Ninangs. Enter your name to open your personal invitation.</p>
+    <form id="loginForm">
+      <label for="guestName">YOUR NAME</label>
+      <input id="guestName" type="text" placeholder="Enter your registered name" autocomplete="name" required>
+      <button type="submit">OPEN MY INVITATION ✨</button>
+      <p class="message" id="message" role="alert"></p>
+    </form>
+    <p class="hint">Please enter the name exactly as registered on the guest list.</p>
+  </section>
+
+  <section class="panel invitation hidden" id="invitePanel">
+    <div class="ornament" aria-hidden="true">☁️ 💙 🎀</div>
+    <div class="eyebrow">You're specially invited</div>
+    <h2 id="guestGreeting">Dear Ninang / Ninong,</h2>
+    <p>We can't wait to celebrate this special day with you!</p>
+    <img id="inviteImage" class="invite-image" alt="Baby Elijah's christening and first birthday invitation">
+    <button class="back" id="backButton" type="button">BACK TO WELCOME</button>
+  </section>
+  <div class="footer">A day filled with love, blessings, and happy memories • Baby Elijah</div>
+</main>
+
+<script>
+/*
+  APPROVED GUEST LIST
+  Names are matched without regard to capitalization or extra spaces.
+  The displayed greeting uses the registered spelling.
+*/
+const guests = {
+  "Jasielyn": "ninang",
+  "Alyza": "ninang",
+  "Crislyn": "ninang",
+  "Victor": "ninong",
+  "Johnrey": "ninong",
+  "Obet": "ninong"
+};
+
+const invitations = {
+  ninang: "ninang.webp",
+  ninong: "ninong.webp"
+};
+
+const loginPanel = document.getElementById("loginPanel");
+const invitePanel = document.getElementById("invitePanel");
+const form = document.getElementById("loginForm");
+const nameInput = document.getElementById("guestName");
+const message = document.getElementById("message");
+const inviteImage = document.getElementById("inviteImage");
+const guestGreeting = document.getElementById("guestGreeting");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+  const enteredName = nameInput.value.trim().replace(/\s+/g, " ").toLocaleLowerCase();
+  const registeredName = Object.keys(guests).find(
+    name => name.toLocaleLowerCase() === enteredName
+  );
+  const guestRole = registeredName ? guests[registeredName] : null;
+
+  if (!guestRole) {
+    message.textContent = "Sorry, this name is not on the invitation list. Please check the spelling or contact the host.";
+    return;
+  }
+
+  guestGreeting.textContent = "Dear " + registeredName;
+  inviteImage.src = invitations[guestRole];
+  loginPanel.classList.add("hidden");
+  invitePanel.classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("backButton").addEventListener("click", function() {
+  invitePanel.classList.add("hidden");
+  loginPanel.classList.remove("hidden");
+  nameInput.value = "";
+  message.textContent = "";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+</body>
+</html>
