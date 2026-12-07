@@ -147,6 +147,17 @@ const guestGreeting = document.getElementById("guestGreeting");
 const backgroundMusic = document.getElementById("backgroundMusic");
 const musicButton = document.getElementById("musicButton");
 
+backgroundMusic.volume = 0.35;
+
+musicButton.addEventListener("click", function() {
+    if (backgroundMusic.paused) {
+        backgroundMusic.play();
+        musicButton.textContent = "⏸ PAUSE MUSIC";
+    } else {
+        backgroundMusic.pause();
+        musicButton.textContent = "▶ PLAY MUSIC";
+    }
+});
 form.addEventListener("submit", function(event) {
   event.preventDefault();
   const enteredName = nameInput.value.trim().replace(/\s+/g, " ").toLocaleLowerCase();
@@ -190,17 +201,13 @@ musicButton.addEventListener("click", async function() {
 });
 document.getElementById("backButton").addEventListener("click", function() {
 
-    const backgroundMusic = document.getElementById("backgroundMusic");
-    const musicButton = document.getElementById("musicButton");
+    // STOP AND RESET MUSIC
+    backgroundMusic.pause();
+    backgroundMusic.currentTime = 0;
+    musicButton.textContent = "▶ PLAY MUSIC";
 
-    if (backgroundMusic) {
-        backgroundMusic.pause();
-        backgroundMusic.currentTime = 0;
-    }
-
-    if (musicButton) {
-        musicButton.textContent = "▶ PLAY MUSIC";
-    }
+    // YOUR EXISTING BACK BUTTON CODE
+});
 
     invitePanel.classList.add("hidden");
     loginPanel.classList.remove("hidden");
