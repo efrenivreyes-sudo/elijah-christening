@@ -188,10 +188,29 @@ musicButton.addEventListener("click", async function() {
     musicButton.textContent = "▶ PLAY MUSIC";
   }
 });
-document.getElementById("backButton").addEventListener("click", () => {
-    backgroundMusic.pause();
-    backgroundMusic.currentTime = 0;
-    musicButton.textContent = "▶ PLAY MUSIC";
+document.getElementById("backButton").addEventListener("click", function() {
+
+    const backgroundMusic = document.getElementById("backgroundMusic");
+    const musicButton = document.getElementById("musicButton");
+
+    if (backgroundMusic) {
+        backgroundMusic.pause();
+        backgroundMusic.currentTime = 0;
+    }
+
+    if (musicButton) {
+        musicButton.textContent = "▶ PLAY MUSIC";
+    }
+
+    invitePanel.classList.add("hidden");
+    loginPanel.classList.remove("hidden");
+
+    nameInput.value = "";
+    message.textContent = "";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+});
 
     // Your existing back button code here
 });
