@@ -144,6 +144,8 @@ const message = document.getElementById("message");
 const sharedInviteImage = document.getElementById("sharedInviteImage");
 const roleInviteImage = document.getElementById("roleInviteImage");
 const guestGreeting = document.getElementById("guestGreeting");
+const backgroundMusic = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
 
 form.addEventListener("submit", function(event) {
   event.preventDefault();
@@ -162,12 +164,37 @@ form.addEventListener("submit", function(event) {
 guestGreeting.textContent = "Dear " + title + " " + registeredName;
   sharedInviteImage.src = sharedInvitation;
   roleInviteImage.src = invitations[guestRole];
+  backgroundMusic.volume = 0.35;
+
+backgroundMusic.play().then(() => {
+  musicButton.textContent = "⏸ PAUSE MUSIC";
+}).catch(() => {
+  musicButton.textContent = "▶ PLAY MUSIC";
+});
   loginPanel.classList.add("hidden");
   invitePanel.classList.remove("hidden");
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
+musicButton.addEventListener("click", async function() {
+  if (backgroundMusic.paused) {
+    try {
+      await backgroundMusic.play();
+      musicButton.textContent = "⏸ PAUSE MUSIC";
+    } catch (error) {
+      musicButton.textContent = "▶ PLAY MUSIC";
+    }
+  } else {
+    backgroundMusic.pause();
+    musicButton.textContent = "▶ PLAY MUSIC";
+  }
+});
+document.getElementById("backButton").addEventListener("click", () => {
+    backgroundMusic.pause();
+    backgroundMusic.currentTime = 0;
+    musicButton.textContent = "▶ PLAY MUSIC";
 
-document.getElementById("backButton").addEventListener("click", function() {
+    // Your existing back button code here
+});
   invitePanel.classList.add("hidden");
   loginPanel.classList.remove("hidden");
   nameInput.value = "";
