@@ -151,103 +151,95 @@ const roleInviteImage = document.getElementById("roleInviteImage");
 const guestGreeting = document.getElementById("guestGreeting");
 const backgroundMusic = document.getElementById("backgroundMusic");
 const musicButton = document.getElementById("musicButton");
+const backButton = document.getElementById("backButton");
 
+// MUSIC SETTINGS
 if (backgroundMusic && musicButton) {
-
     backgroundMusic.volume = 0.35;
 
-    musicButton.addEventListener("click", function() {
+    musicButton.addEventListener("click", async function() {
         if (backgroundMusic.paused) {
-            backgroundMusic.play().then(() => {
+            try {
+                await backgroundMusic.play();
                 musicButton.textContent = "⏸ PAUSE MUSIC";
-            }).catch(error => {
+            } catch (error) {
+                musicButton.textContent = "▶ PLAY MUSIC";
                 console.log("Music playback failed:", error);
-            });
+            }
         } else {
             backgroundMusic.pause();
             musicButton.textContent = "▶ PLAY MUSIC";
         }
     });
-
 }
+
+// LOGIN FORM
 form.addEventListener("submit", function(event) {
-  event.preventDefault();
-  const enteredName = nameInput.value.trim().replace(/\s+/g, " ").toLocaleLowerCase();
-  const registeredName = Object.keys(guests).find(
-    name => name.toLocaleLowerCase() === enteredName
-  );
-  const guestRole = registeredName ? guests[registeredName] : null;
+    event.preventDefault();
 
-  if (!guestRole) {
-    message.textContent = "Sorry, this name is not on the invitation list. Please check the spelling or contact the host.";
-    return;
-  }
+    const enteredName = nameInput.value.trim()
+        .replace(/\s+/g, " ")
+        .toLocaleLowerCase();
 
-  const title = guestRole === "ninang" ? "Ninang" : "Ninong";
-guestGreeting.textContent = "Dear " + title + " " + registeredName;
-  sharedInviteImage.src = sharedInvitation;
-  roleInviteImage.src = invitations[guestRole];
-  backgroundMusic.volume = 0.35;
+    const registeredName = Object.keys(guests).find(
+        name => name.toLocaleLowerCase() === enteredName
+    );
 
-backgroundMusic.play().then(() => {
-  musicButton.textContent = "⏸ PAUSE MUSIC";
-}).catch(() => {
-  musicButton.textContent = "▶ PLAY MUSIC";
-});
-  loginPanel.classList.add("hidden");
-  invitePanel.classList.remove("hidden");
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
-musicButton.addEventListener("click", async function() {
-  if (backgroundMusic.paused) {
-    try {
-      await backgroundMusic.play();
-      musicButton.textContent = "⏸ PAUSE MUSIC";
-    } catch (error) {
-      musicButton.textContent = "▶ PLAY MUSIC";
+    const guestRole = registeredName ? guests[registeredName] : null;
+
+    if (!guestRole) {
+        message.textContent = "Sorry, this name is not on the invitation list. Please check the spelling or contact the host.";
+        return;
     }
-  } else {
-    backgroundMusic.pause();
-    musicButton.textContent = "▶ PLAY MUSIC";
-  }
+
+    const title = guestRole === "ninang" ? "Ninang" : "Ninong";
+
+    guestGreeting.textContent = "Dear " + title + " " + registeredName;
+
+    sharedInviteImage.src = sharedInvitation;
+    roleInviteImage.src = invitations[guestRole];
+
+    loginPanel.classList.add("hidden");
+    invitePanel.classList.remove("hidden");
+
+    if (backgroundMusic && musicButton) {
+        backgroundMusic.volume = 0.35;
+
+        backgroundMusic.play().then(() => {
+            musicButton.textContent = "⏸ PAUSE MUSIC";
+        }).catch(() => {
+            musicButton.textContent = "▶ PLAY MUSIC";
+        });
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
 });
-document.getElementById("backButton").addEventListener("click", function() {
 
-    // STOP AND RESET MUSIC
-    backgroundMusic.pause();
-    backgroundMusic.currentTime = 0;
-    musicButton.textContent = "▶ PLAY MUSIC";
+// BACK BUTTON
+backButton.addEventListener("click", function() {
 
-    // RETURN TO WELCOME PAGE
+    if (backgroundMusic) {
+        backgroundMusic.pause();
+        backgroundMusic.currentTime = 0;
+    }
+
+    if (musicButton) {
+        musicButton.textContent = "▶ PLAY MUSIC";
+    }
+
     invitePanel.classList.add("hidden");
     loginPanel.classList.remove("hidden");
 
-    // RESET INPUTS
     nameInput.value = "";
     message.textContent = "";
 
     window.scrollTo({ top: 0, behavior: "smooth" });
-
 });
 
-    invitePanel.classList.add("hidden");
-    loginPanel.classList.remove("hidden");
+// INITIAL PAGE
+invitePanel.classList.add("hidden");
+loginPanel.classList.remove("hidden");
 
-    nameInput.value = "";
-    message.textContent = "";
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-
-});
-
-    // Your existing back button code here
-});
-  invitePanel.classList.add("hidden");
-  loginPanel.classList.remove("hidden");
-  nameInput.value = "";
-  message.textContent = "";
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
 </script>
 </body>
 </html>
