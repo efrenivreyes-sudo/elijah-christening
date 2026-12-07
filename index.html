@@ -152,17 +152,24 @@ const guestGreeting = document.getElementById("guestGreeting");
 const backgroundMusic = document.getElementById("backgroundMusic");
 const musicButton = document.getElementById("musicButton");
 
-backgroundMusic.volume = 0.35;
+if (backgroundMusic && musicButton) {
 
-musicButton.addEventListener("click", function() {
-    if (backgroundMusic.paused) {
-        backgroundMusic.play();
-        musicButton.textContent = "⏸ PAUSE MUSIC";
-    } else {
-        backgroundMusic.pause();
-        musicButton.textContent = "▶ PLAY MUSIC";
-    }
-});
+    backgroundMusic.volume = 0.35;
+
+    musicButton.addEventListener("click", function() {
+        if (backgroundMusic.paused) {
+            backgroundMusic.play().then(() => {
+                musicButton.textContent = "⏸ PAUSE MUSIC";
+            }).catch(error => {
+                console.log("Music playback failed:", error);
+            });
+        } else {
+            backgroundMusic.pause();
+            musicButton.textContent = "▶ PLAY MUSIC";
+        }
+    });
+
+}
 form.addEventListener("submit", function(event) {
   event.preventDefault();
   const enteredName = nameInput.value.trim().replace(/\s+/g, " ").toLocaleLowerCase();
@@ -211,7 +218,16 @@ document.getElementById("backButton").addEventListener("click", function() {
     backgroundMusic.currentTime = 0;
     musicButton.textContent = "▶ PLAY MUSIC";
 
-    // YOUR EXISTING BACK BUTTON CODE
+    // RETURN TO WELCOME PAGE
+    invitePanel.classList.add("hidden");
+    loginPanel.classList.remove("hidden");
+
+    // RESET INPUTS
+    nameInput.value = "";
+    message.textContent = "";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
 });
 
     invitePanel.classList.add("hidden");
